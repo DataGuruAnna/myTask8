@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.4
+  sdk: ^3.5.3
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -42,6 +42,8 @@ dependencies:
   vector_math: ^2.1.4
   assets: ^0.0.1
   photo_view: ^0.14.0
+  model_viewer_plus: ^1.9.2
+  webview_flutter_android: ^4.3.0
   
 
 dev_dependencies:
@@ -75,6 +77,11 @@ flutter:
     - assets/images/sofa/
     - assets/images/dining/
     - assets/images/decoration/
+    - assets/model/bed/
+    - assets/model/bookshelf/
+    - assets/model/chair/
+    - assets/model/table/
+    - assets/model/sofa/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -12,6 +12,7 @@ class GalleryScreen extends StatelessWidget {
 
     final folderMap = {
       'diningtable': 'dining',
+      'chair': 'chair',
     };
 
     final prefixMap = {
@@ -29,23 +30,43 @@ class GalleryScreen extends StatelessWidget {
     // ✅ Define prices for each category
     final pricesByCategory = {
       'chair': [
-        '\$120.00', '\$130.00', '\$140.00', '\$150.00', '\$160.00',
-        '\$170.00', '\$180.00', '\$190.00', '\$200.00', '\$210.00',
+        '\$120.00',
+        '\$130.00',
+        '\$140.00',
+        '\$150.00',
+        '\$160.00',
+        '\$170.00',
+        '\$180.00',
+        '\$190.00',
+        '\$200.00',
+        '\$210.00',
       ],
       'sofa': [
-        '\$220.00', '\$230.00', '\$240.00', '\$250.00', '\$260.00',
+        '\$220.00',
+        '\$230.00',
+        '\$240.00',
+        '\$250.00',
+        '\$260.00',
       ],
       'bed': [
-        '\$300.00', '\$310.00', '\$320.00',
+        '\$300.00',
+        '\$310.00',
+        '\$320.00',
       ],
       'table': [
-        '\$90.00', '\$95.00', '\$100.00',
+        '\$90.00',
+        '\$95.00',
+        '\$100.00',
       ],
       'decoration': [
-        '\$30.00', '\$35.00', '\$40.00',
+        '\$30.00',
+        '\$35.00',
+        '\$40.00',
       ],
       'diningtable': [
-        '\$400.00', '\$410.00', '\$420.00',
+        '\$400.00',
+        '\$410.00',
+        '\$420.00',
       ],
     };
 
@@ -53,7 +74,8 @@ class GalleryScreen extends StatelessWidget {
 
     return List.generate(40, (index) {
       return {
-        'image': 'assets/images/$folder/${filePrefix}${index + 1}.jpg',
+        'image': 'assets/images/$folder/$filePrefix${index + 1}.jpg',
+        'model': 'assets/model/$folder/$filePrefix${index + 1}.glb',
         'price': index < prices.length ? prices[index] : '\$0.00',
       };
     });
@@ -87,11 +109,13 @@ class GalleryScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (_) => ProductDetailScreen(
+                      model: item['model']!,
                       imageUrl: item['image']!,
                       title: category,
                       price: item['price']!,
                       rating: 5.0,
-                      description: 'This stylish $category is perfect for your space.',
+                      description:
+                          'This stylish $category is perfect for your space.',
                       categories: [category],
                       tags: ['#${category.toLowerCase()}', '#furniture'],
                     ),
@@ -115,21 +139,26 @@ class GalleryScreen extends StatelessWidget {
                         height: double.infinity,
                         width: double.infinity,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => const Icon(Icons.broken_image, size: 50, color: Colors.grey),
+                        errorBuilder: (_, __, ___) => const Icon(
+                            Icons.broken_image,
+                            size: 50,
+                            color: Colors.grey),
                       ),
                     ),
                     Positioned(
                       bottom: 8,
                       left: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: Colors.black54,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           item['price']!,
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                              color: Colors.white, fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),

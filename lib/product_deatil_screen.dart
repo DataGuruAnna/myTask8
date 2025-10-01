@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:task8/cart_screen.dart';
 import 'dart:math';
 
@@ -10,6 +11,7 @@ class ProductDetailScreen extends StatefulWidget {
   final String description;
   final List<String> categories;
   final List<String> tags;
+  final String model;
 
   const ProductDetailScreen({
     Key? key,
@@ -20,6 +22,7 @@ class ProductDetailScreen extends StatefulWidget {
     required this.description,
     required this.categories,
     required this.tags,
+    required this.model,
   }) : super(key: key);
 
   @override
@@ -72,24 +75,56 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ✅ Image with mobile-like zoom and drag
-            SizedBox(
-              height: 300,
-              child: ClipRect(
-                child: InteractiveViewer(
-                  panEnabled: true,
-                  scaleEnabled: true,
-                  minScale: 1.0,
-                  maxScale: 5.0,
-                  child: Transform.rotate(
-                    angle: _rotation,
-                    child: Image.network(widget.imageUrl),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: 300,
+                    width: MediaQuery.of(context).size.width * 0.6,
+                    child: ClipRect(
+                      child: InteractiveViewer(
+                        panEnabled: true,
+                        scaleEnabled: true,
+                        minScale: 1.0,
+                        maxScale: 5.0,
+                        child: Transform.rotate(
+                          angle: _rotation,
+                          child: Image.asset(
+                            widget.imageUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return const Center(
+                                child: Icon(Icons.broken_image,
+                                    size: 80, color: Colors.grey),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Container(
+                    height: 300,
+                    width: 200,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: ModelViewer(
+                      src: widget.model,
+                      alt: "3D Model",
+                      ar: true,
+                      autoRotate: true,
+                      cameraControls: true,
+                      backgroundColor: Colors.transparent,
+                    ),
+                  ),
+                ],
               ),
             ),
-
-            // ✅ Rotation buttons
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -100,29 +135,33 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
                 IconButton(
                   onPressed: _rotateRight,
-                  icon: const Icon(Icons.rotate_right, color: Colors.deepPurple),
+                  icon:
+                      const Icon(Icons.rotate_right, color: Colors.deepPurple),
                 ),
               ],
             ),
-
             const SizedBox(height: 16),
-
-            // ✅ Title and Price
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(widget.title,
+                Expanded(
+                  child: Text(
+                    widget.title,
                     style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black)),
-                Text(widget.price,
-                    style: const TextStyle(
-                        fontSize: 20, color: Colors.pinkAccent)),
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Text(
+                  widget.price,
+                  style:
+                      const TextStyle(fontSize: 20, color: Colors.pinkAccent),
+                ),
               ],
             ),
-
-            // ✅ Rating
             const SizedBox(height: 8),
             Row(
               children: List.generate(
@@ -136,21 +175,21 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
               ),
             ),
-
-            // ✅ Description
             const SizedBox(height: 16),
-            Text(widget.description,
-                style: const TextStyle(fontSize: 16, color: Colors.black87)),
-
-            // ✅ Categories & Tags
+            Text(
+              widget.description,
+              style: const TextStyle(fontSize: 16, color: Colors.black87),
+            ),
             const SizedBox(height: 16),
-            Text('Categories: ${widget.categories.join(", ")}',
-                style: const TextStyle(color: Colors.black54)),
+            Text(
+              'Categories: ${widget.categories.join(", ")}',
+              style: const TextStyle(color: Colors.black54),
+            ),
             const SizedBox(height: 4),
-            Text('Tags: ${widget.tags.join(", ")}',
-                style: const TextStyle(color: Colors.black54)),
-
-            // ✅ Add to Cart button
+            Text(
+              'Tags: ${widget.tags.join(", ")}',
+              style: const TextStyle(color: Colors.black54),
+            ),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
@@ -164,13 +203,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.deepPurple,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
-                child: const Text('Add To Cart',
-                    style: TextStyle(fontSize: 16, color: Colors.white)),
+                child: const Text(
+                  'Add To Cart',
+                  style: TextStyle(fontSize: 16, color: Colors.white),
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),
